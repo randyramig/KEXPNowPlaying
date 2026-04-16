@@ -31,7 +31,15 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+| Gate | Principle | Status |
+|------|-----------|--------|
+| Tests authored before implementation (TDD — Red-Green-Refactor) | II. Test-Driven Development | ☐ |
+| All three test tiers planned (unit / integration / E2E) | III. Testing Standards | ☐ |
+| Client state via Zustand; server state via React Query; no cross-contamination | IV. State Management | ☐ |
+| No duplicated logic (DRY); no speculative features (YAGNI); single responsibility per module (SOLID-S) | I. Code Quality | ☐ |
+| Loading, error, and empty states handled on every screen/component | V. UX Consistency | ☐ |
+| All interactive elements have `accessibilityLabel` + `accessibilityRole` | V. UX Consistency | ☐ |
+| Style values reference design tokens — no hard-coded literals | V. UX Consistency | ☐ |
 
 ## Project Structure
 
