@@ -21,9 +21,8 @@
 export const tokens = {
   colors: {
     brand: {
-      splashBackground: '#000000', // native splash backgroundColor in app.json
-      primary: '#FFFFFF',
-      accent: '#E8151B',           // KEXP red
+      onDark: '#FFFFFF',           // text/icon colour on KEXP dark backgrounds
+      accent: '#E8151B',           // KEXP red — primary brand identity colour
     },
     background: {
       default: '#000000',
@@ -94,7 +93,7 @@ The splash screen is configured entirely via `app.json`. The fields below are th
     "splash": {
       "image": "./assets/images/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#000000"  // matches tokens.colors.brand.splashBackground
+      "backgroundColor": "#000000"  // matches tokens.colors.background.default
     },
     "android": {
       "softwareKeyboardLayoutMode": "pan",
@@ -116,7 +115,7 @@ The splash screen is configured entirely via `app.json`. The fields below are th
 |-------|------|------------|-------------|
 | `splash.image` | `string` | Required | Path to splash logo PNG. Must be placed at `assets/images/splash.png`. |
 | `splash.resizeMode` | `"contain" \| "cover" \| "native"` | Required | `"contain"` preserves aspect ratio with letterboxing — correct for logo assets. |
-| `splash.backgroundColor` | `string` (hex) | Required | MUST match `tokens.colors.brand.splashBackground` exactly to prevent colour flash on transition. |
+| `splash.backgroundColor` | `string` (hex) | Required | MUST match `tokens.colors.background.default` exactly to prevent colour flash on transition. |
 
 ---
 
@@ -138,7 +137,7 @@ The WelcomeScreen is a leaf route with no props (Expo Router file routes receive
 
 | Rule | Enforcement |
 |------|-------------|
-| `splash.backgroundColor` in `app.json` MUST equal `tokens.colors.brand.splashBackground` | Code review gate; enforced by convention documented here |
+| `splash.backgroundColor` in `app.json` MUST equal `tokens.colors.background.default` | Code review gate; enforced by convention documented here |
 | `splash.resizeMode` MUST be `"contain"` | `app.json` schema |
 | Design tokens MUST use `as const` to preserve literal types | TypeScript compiler (`strict: true`) |
 | All colour values MUST be valid CSS hex strings | TypeScript `string` type with code review |

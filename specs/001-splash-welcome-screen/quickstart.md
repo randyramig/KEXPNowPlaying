@@ -129,7 +129,7 @@ export default config;
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "kexpnowplaying",
-    "userInterfaceStyle": "automatic",
+    "userInterfaceStyle": "dark",
     "splash": {
       "image": "./assets/images/splash.png",
       "resizeMode": "contain",

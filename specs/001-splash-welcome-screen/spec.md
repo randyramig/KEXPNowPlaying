@@ -2,7 +2,7 @@
 
 **Feature Branch**: `001-splash-welcome-screen`  
 **Created**: 2026-04-15  
-**Status**: Draft  
+**Status**: Clarified  
 **Input**: User description: "Build an app with a splash screen that takes the user to a blank main page that says 'WELCOME'. The user story is: User opens KEXPNowPlaying and is welcomed by a splash screen and then a generic placeholder WELCOME page."
 
 ## User Scenarios & Testing *(mandatory)*
@@ -36,7 +36,7 @@ After the splash screen transitions, the user arrives on a simple landing page t
 
 1. **Given** the splash screen has completed, **When** the welcome page appears, **Then** the "WELCOME" text is displayed prominently and is immediately legible without scrolling.
 2. **Given** the user is on the welcome page, **When** they view the screen on any supported device size (small phone to large tablet), **Then** the "WELCOME" text remains legible and properly centred.
-3. **Given** the welcome page is active, **When** the screen is viewed in both light and dark system colour modes, **Then** the "WELCOME" text maintains sufficient contrast and remains readable.
+3. **Given** the welcome page is active, **When** the screen is viewed on any device, **Then** the "WELCOME" text (white on black) maintains WCAG AA contrast — the app uses a dark-only colour scheme matching the KEXP brand.
 
 ---
 
@@ -55,7 +55,7 @@ After the splash screen transitions, the user arrives on a simple landing page t
 - **FR-003**: The splash screen MUST NOT replay when the app resumes from a background state.
 - **FR-004**: The welcome page MUST display the text "WELCOME" as the primary, prominently positioned content.
 - **FR-005**: The "WELCOME" text MUST be readable on all supported screen sizes without horizontal or vertical scrolling.
-- **FR-006**: The welcome page MUST honour the device system colour mode (light and dark) and maintain WCAG AA contrast ratios for the "WELCOME" text in both modes.
+- **FR-006**: The welcome page MUST maintain WCAG AA contrast ratios for the "WELCOME" text. The app uses a dark-only colour scheme (`#FFFFFF` text on `#000000` background) matching the KEXP brand identity — light-mode variants are intentionally out of scope.
 - **FR-007**: The splash screen MUST remain visible until the welcome page is fully rendered, preventing any flash of blank content.
 - **FR-008**: The welcome page MUST be the navigation root; pressing the device back button on the welcome page MUST exit the app, not navigate back to the splash screen.
 
@@ -67,7 +67,7 @@ After the splash screen transitions, the user arrives on a simple landing page t
 - **SC-002**: The automatic transition from splash screen to welcome page completes within 3 seconds of app launch on all supported devices, with no user interaction required.
 - **SC-003**: The "WELCOME" text on the landing page is immediately legible (no scrolling required) on 100% of supported screen sizes from small phones to tablets.
 - **SC-004**: The splash screen does not appear on any app foreground event after the initial cold launch — verified across 10 consecutive background/foreground cycles.
-- **SC-005**: The "WELCOME" text passes WCAG AA contrast requirements in both light mode and dark mode colour schemes.
+- **SC-005**: The "WELCOME" text passes WCAG AA contrast requirements: white (`#FFFFFF`) on black (`#000000`) achieves a contrast ratio of 21:1, far exceeding the WCAG AA minimum of 4.5:1.
 
 ## Assumptions
 
@@ -77,6 +77,7 @@ After the splash screen transitions, the user arrives on a simple landing page t
 - No authentication, network access, or permissions are required to display the splash screen or welcome page.
 - The minimum splash display duration of 1.5 seconds is sufficient for brand recognition while not feeling slow — this is a reasonable default and may be adjusted during implementation if user feedback indicates otherwise.
 - Supported device sizes follow Expo's standard iOS and Android targets as defined in the project's `app.json`.
+- The app uses a **dark-only colour scheme** matching the KEXP brand identity. `userInterfaceStyle` is set to `"dark"` in `app.json`. Light-mode token variants are intentionally not defined (YAGNI). FR-006 and SC-005 are satisfied by the single dark-mode design.
 - The splash screen is implemented using the native `expo-splash-screen` package (configured via `app.json` and controlled via `SplashScreen.hideAsync()`), not a custom in-app animated component. This ensures the splash is visible before the JavaScript bundle loads, satisfying FR-007 and SC-001 without requiring any animated overlay route.
 
 ## Clarifications

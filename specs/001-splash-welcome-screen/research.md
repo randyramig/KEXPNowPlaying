@@ -90,7 +90,7 @@ import type { Config } from 'jest';
 
 const config: Config = {
   preset: 'jest-expo',
-  setupFilesAfterFramework: ['@testing-library/jest-native/extend-expect'],
+  setupFilesAfterEnv: ['@testing-library/jest-native/extend-expect'],
   transformIgnorePatterns: [
     'node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)/)',
   ],
@@ -113,9 +113,8 @@ Centralise all design values in `src/constants/tokens.ts` as a typed `const` obj
 ### KEXP Brand Colours (sourced from kexp.org)
 | Token | Value | Usage |
 |-------|-------|-------|
-| `colors.brand.splashBackground` | `#000000` | Splash screen background |
-| `colors.brand.primary` | `#FFFFFF` | Primary text on dark background |
-| `colors.brand.accent` | `#E8151B` | KEXP red accent |
+| `colors.brand.accent` | `#E8151B` | KEXP red accent (brand primary identity colour) |
+| `colors.background.default` | `#000000` | Splash + default screen background |
 | `colors.background.default` | `#000000` | Default screen background |
 | `colors.text.primary` | `#FFFFFF` | Primary text |
 | `colors.text.secondary` | `#AAAAAA` | Secondary/muted text |

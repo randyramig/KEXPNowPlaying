@@ -48,7 +48,7 @@ specs/001-splash-welcome-screen/
 ├── quickstart.md        # Phase 1 setup guide
 ├── checklists/
 │   └── requirements.md  # Spec quality checklist
-└── tasks.md             # Phase 2 output (/speckit.tasks — NOT yet created)
+└── tasks.md             # Phase 2 output (/speckit.tasks)
 ```
 
 ### Source Code (repository root)
