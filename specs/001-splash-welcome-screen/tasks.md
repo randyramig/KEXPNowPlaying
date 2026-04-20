@@ -8,7 +8,8 @@ description: "Task list for 001-splash-welcome-screen"
 **Prerequisites**: plan.md ✅, spec.md ✅, research.md ✅, data-model.md ✅, quickstart.md ✅
 
 **Tests**: Per the project constitution (Principle II — TDD), tests MUST be written BEFORE
-implementation. Test tasks appear before their corresponding implementation tasks in every phase.
+implementation. Test tasks MUST appear before their corresponding implementation tasks within each
+user story phase.
 
 **Organization**: Tasks are grouped by user story to enable independent implementation and testing.
 
@@ -20,151 +21,165 @@ implementation. Test tasks appear before their corresponding implementation task
 
 ---
 
-## Phase 1: Setup (Project Initialization)
+## Phase 1: Setup (Compatibility-First Project Initialization)
 
-**Purpose**: Bootstrap the Expo managed project and configure all shared tooling. All tasks in
-this phase must complete before any subsequent phase begins.
+**Purpose**: Establish the pinned, proven toolchain and shared project configuration before any
+feature code is written.
 
-- [ ] T001 Bootstrap new Expo managed TypeScript project in repo root: `npx create-expo-app@latest . --template blank-typescript` — produces `package.json`, `tsconfig.json`, `app.json`, and initial `App.tsx` scaffold
-- [ ] T002 Install all dependencies: `npx expo install expo-router react-native-safe-area-context react-native-screens expo-linking expo-constants expo-status-bar expo-splash-screen` and `npm install zustand @tanstack/react-query` and `npm install --save-dev jest-expo @testing-library/react-native @testing-library/jest-native @types/jest` per quickstart.md §2
-- [ ] T003 [P] Set `"main": "expo-router/entry"` in `package.json` to enable Expo Router as the app entry point (quickstart.md §3)
-- [ ] T004 [P] Update `tsconfig.json` to extend `expo/tsconfig.base` and add `"strict": true`, `"exactOptionalPropertyTypes": true`, `"paths": { "@/*": ["./src/*"] }` per research R-003
-- [ ] T005 [P] Create `jest.config.ts` with `preset: 'jest-expo'`, `setupFilesAfterEnv: ['@testing-library/jest-native/extend-expect']`, `moduleNameMapper: { '^@/(.*)$': '<rootDir>/src/$1' }`, `transformIgnorePatterns` covering all Expo and React Native packages, and `coverageThreshold: { global: { lines: 80 } }` per research R-004
-- [ ] T006 [P] Create `.eslintrc.js` extending `@typescript-eslint/recommended` and `plugin:react-hooks/recommended`; create `.prettierrc` with project-standard formatting rules; add `"lint"` and `"typecheck"` scripts to `package.json`
+- [x] T001 Create `.nvmrc` with the Node 22 LTS baseline and restore the pinned dependency manifest in `package.json` using the compatibility-first stack from `specs/001-splash-welcome-screen/plan.md`
+- [x] T002 Run `npm install` from the pinned `package.json` to create `package-lock.json` and verify the repository is using the locked Expo SDK 54 / React 19 / Jest 29 toolchain from `specs/001-splash-welcome-screen/research.md`
+- [x] T003 Update `package.json` to use `"main": "expo-router/entry"` and add compatibility-safe scripts for `start`, `android`, `ios`, `web`, `test`, `test:coverage`, `lint`, and `typecheck`
+- [x] T004 [P] Update `tsconfig.json` to extend `expo/tsconfig.base` with `"strict": true`, `"exactOptionalPropertyTypes": true`, and the `@/*` alias for `src/*`
+- [x] T005 [P] Create `jest.config.ts` with the `jest-expo` preset, `@/*` module mapping, coverage collection for `app/` and `src/`, and the 80% global line threshold aligned to Jest 29 / `jest-expo` 54
+- [x] T006 [P] Create `eslint.config.mjs` and `.prettierrc` for TypeScript, React Hooks, and formatting rules referenced by the compatibility-first workflow in `specs/001-splash-welcome-screen/quickstart.md`
 
 ---
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Shared infrastructure that MUST be complete before either user story can begin.
-Both US1 and US2 depend on the token schema, asset files, and `app.json` splash configuration.
+**Purpose**: Complete the shared splash, routing, token, and asset foundations that both user
+stories depend on.
 
 **⚠️ CRITICAL**: No user story work begins until this phase is complete.
 
-- [ ] T007 Configure `app.json` — set `name: "KEXPNowPlaying"`, `slug: "kexp-now-playing"`, `scheme: "kexpnowplaying"`, `userInterfaceStyle: "dark"`, `splash.image: "./assets/images/splash.png"`, `splash.resizeMode: "contain"`, `splash.backgroundColor: "#000000"`, `ios.bundleIdentifier: "org.kexp.nowplaying"`, `android.package: "org.kexp.nowplaying"`, `android.adaptiveIcon.backgroundColor: "#000000"`, `plugins: ["expo-router", "expo-splash-screen"]` per data-model.md §2
-- [ ] T008 [P] Create directory scaffold: `app/`, `src/constants/`, `assets/images/`, `__tests__/screens/`, `__tests__/layouts/`, `__tests__/e2e/`
-- [ ] T009 [P] Create `src/constants/tokens.ts` — full typed `const` token object per data-model.md §1: `colors` (brand: onDark `#FFFFFF`, accent `#E8151B`; background: default `#000000`, surface `#111111`; text: primary `#FFFFFF`, secondary `#AAAAAA`), `typography` (size, weight `as const`, lineHeight), `spacing`, `borderRadius`; export `Tokens = typeof tokens`
-- [ ] T010 [P] Add placeholder PNG asset files at `assets/images/splash.png`, `assets/images/icon.png`, `assets/images/adaptive-icon.png` (valid PNGs required for Expo prebuild; replace with real KEXP brand assets before any release build)
+- [x] T007 Configure `app.json` with the KEXP splash metadata and Expo Router plugins: `name`, `slug`, `scheme`, `userInterfaceStyle`, `splash.image`, `splash.resizeMode`, `splash.backgroundColor`, `ios.bundleIdentifier`, `android.package`, `android.adaptiveIcon.backgroundColor`, `plugins`
+- [x] T008 [P] Create the directory scaffold `app/`, `src/constants/`, `assets/images/`, `__tests__/e2e/`, `__tests__/layouts/`, and `__tests__/screens/`
+- [x] T009 [P] Create `src/constants/tokens.ts` with the typed token schema from `specs/001-splash-welcome-screen/data-model.md` including `colors`, `typography`, `spacing`, and `borderRadius`
+- [x] T010 [P] Add placeholder image assets at `assets/images/splash.png`, `assets/images/icon.png`, and `assets/images/adaptive-icon.png` so Expo splash and icon config resolve correctly during local runs and CI
 
-**Checkpoint**: Foundation complete — US1 and US2 phases may now proceed in parallel.
+**Checkpoint**: Foundation complete — User Story 1 and User Story 2 can now proceed in parallel.
 
 ---
 
-## Phase 3: User Story 1 — App Launch Splash Screen (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - App Launch Splash Screen (Priority: P1) 🎯 MVP
 
-**Goal**: Native splash screen (KEXP logo on black) appears immediately on cold launch, holds for
-≥1.5 seconds, then dismisses automatically without user interaction. Does not replay when the app
-returns from background. Welcome page is the non-backtrackable stack root after dismissal.
+**Goal**: Display the native branded splash screen on every cold launch, hold it for at least 1.5
+seconds, then transition to the welcome page without replaying on background resume.
 
-**Independent Test**: Cold-launch the app on a simulator. Confirm the splash is visible immediately,
-"WELCOME" appears within 3 seconds with no tap, and the splash does not reappear after sending the
-app to background and bringing it to the foreground.
+**Independent Test**: Cold-launch the app and confirm the splash appears immediately, transitions
+to `WELCOME` within 3 seconds, and does not replay after background/foreground cycles.
 
-### Tests for User Story 1 — MANDATORY (TDD: write first, confirm failing before T013)
+### Tests for User Story 1 (MANDATORY — TDD: write first, verify failing before implementing)
 
-> **CONSTITUTION GATE**: T011 and T012 MUST be committed and confirmed failing before T013 begins.
+> **CONSTITUTION GATE**: T011 and T012 MUST be committed and confirmed failing BEFORE T013 begins.
 
-- [ ] T011 [P] [US1] Write Maestro E2E flow `__tests__/e2e/launch.yaml` covering: (1) assert "WELCOME" text is visible within **1 second** of cold launch (SC-001 — native splash fires before JS, assertion confirms handoff speed); (2) assert "WELCOME" text remains visible and fully loaded within 3 seconds without any interaction (FR-001, FR-002, SC-002); (3) send app to background, bring to foreground, assert "WELCOME" still visible and splash has NOT reappeared (FR-003, SC-004); (4) press Android back on welcome screen and assert app exits (FR-008)
-- [ ] T012 [P] [US1] Write integration tests `__tests__/layouts/RootLayout.test.tsx` — mock `expo-splash-screen` with jest typed mock factory; use `jest.useFakeTimers()`; assert: (1) `SplashScreen.preventAutoHideAsync` is called at module import time (before any render), (2) `SplashScreen.hideAsync` is called after advancing timers by 1500ms, (3) `SplashScreen.hideAsync` is NOT called again on subsequent re-renders of `RootLayout`; covers FR-002, FR-003
+- [x] T011 [P] [US1] Write the Maestro cold-launch and foreground-resume flow in `__tests__/e2e/launch.yaml` covering: (1) assert the splash screen is visible as the first visible screen and the `WELCOME` text becomes visible within **1 second** of cold launch (SC-001 handoff verification); (2) assert the automatic transition from splash to welcome completes within **3 seconds** without any user interaction (FR-001, FR-002, SC-002); (3) repeat **10 consecutive** background/foreground cycles and assert the splash does NOT reappear while `WELCOME` remains the visible landing screen (FR-003, SC-004); (4) press Android back on the welcome screen and assert the app exits (FR-008)
+- [x] T012 [P] [US1] Write integration tests in `__tests__/layouts/RootLayout.test.tsx` that verify: (1) `SplashScreen.preventAutoHideAsync()` runs at module scope before render, (2) `SplashScreen.hideAsync()` is deferred by 1500ms, (3) `SplashScreen.hideAsync()` is not called again on re-render, and (4) the root layout does not expose an intermediate blank state before the welcome route is ready, preserving native splash visibility until the first screen can render; covers FR-002, FR-003, FR-007
 
 ### Implementation for User Story 1
 
-- [ ] T013 [US1] Implement `app/_layout.tsx` — at module scope (outside component): `SplashScreen.preventAutoHideAsync()`; export default `RootLayout`: `useEffect` that calls `setTimeout(() => SplashScreen.hideAsync(), 1500)` and returns a `clearTimeout` cleanup; render `<Stack screenOptions={{ headerShown: false }} />`; per research R-001 and R-006
+- [x] T013 [US1] Implement `app/_layout.tsx` with module-scope `SplashScreen.preventAutoHideAsync()`, a 1500ms `setTimeout` calling `SplashScreen.hideAsync()`, cleanup via `clearTimeout`, and a root `<Stack screenOptions={{ headerShown: false }} />`
 
-**Checkpoint**: US1 independently testable. `npx expo start --ios` → cold launch shows splash → welcome page within 3s. Background/foreground → no replay. Android back exits app.
+**Checkpoint**: User Story 1 is independently testable with native splash launch behavior working.
 
 ---
 
-## Phase 4: User Story 2 — Welcome Placeholder Page (Priority: P2)
+## Phase 4: User Story 2 - Welcome Placeholder Page (Priority: P2)
 
-**Goal**: WelcomeScreen renders "WELCOME" text prominently, centred on screen, immediately legible
-on all device sizes, readable in both light and dark system colour modes with WCAG AA contrast. Acts
-as the non-backtrackable navigation root (Expo Router Stack handles this automatically — YAGNI).
+**Goal**: Render a centered, accessible `WELCOME` placeholder page using design tokens and no
+hard-coded visual values.
 
-**Independent Test**: Render `<WelcomeScreen />` in RNTL directly. Assert `screen.getByText('WELCOME')` resolves, the element has `accessibilityRole="header"`, no `ScrollView` wraps the root.
+**Independent Test**: Render the screen directly in RNTL and confirm `WELCOME` is visible, exposed
+as a header, centered without scrolling, and styled from tokens on a black background.
 
-### Tests for User Story 2 — MANDATORY (TDD: write first, confirm failing before T015)
+### Tests for User Story 2 (MANDATORY — TDD: write first, verify failing before implementing)
 
-> **CONSTITUTION GATE**: T014 MUST be committed and confirmed failing before T015 begins.
+> **CONSTITUTION GATE**: T014 MUST be committed and confirmed failing BEFORE T015 begins.
 
-- [ ] T014 [US2] Write unit + integration tests `__tests__/screens/WelcomeScreen.test.tsx` covering: (1) renders a `Text` element with content `"WELCOME"` (FR-004); (2) that element has `accessibilityRole="header"` (Constitution Principle V); (3) root container is NOT a `ScrollView` — confirms always-visible layout (FR-005); (4) background colour of root view resolves to `tokens.colors.background.default` (`#000000`) — confirms token usage, not hard-coded literal; (5) "WELCOME" text colour resolves to `tokens.colors.text.primary` (`#FFFFFF`) — confirms WCAG AA 21:1 contrast on dark background (FR-006, SC-005); (6) root container style does NOT set a fixed `height` (uses `flex: 1`) and the `Text` element does NOT set `numberOfLines={1}` — confirms large accessibility font sizes are not clipped (spec edge case #3); covers FR-004, FR-005, FR-006, SC-003, SC-005
+- [x] T014 [US2] Write unit and integration tests in `__tests__/screens/WelcomeScreen.test.tsx` covering `WELCOME` text rendering, `accessibilityRole="header"`, no `ScrollView`, token-based background and text colors, `flex: 1`, and no `numberOfLines={1}` clipping
 
 ### Implementation for User Story 2
 
-- [ ] T015 [US2] Implement `app/index.tsx` — export default `WelcomeScreen`: root `<SafeAreaView>` with `StyleSheet.create` styles using `flex: 1`, `justifyContent: 'center'`, `alignItems: 'center'`, `backgroundColor: tokens.colors.background.default`; child `<Text>` with content `"WELCOME"`, `accessibilityRole="header"`, `fontSize: tokens.typography.size.display`, `fontWeight: tokens.typography.weight.bold`, `color: tokens.colors.text.primary`; all style values via `StyleSheet.create` referencing `tokens` — zero hard-coded literals; covers FR-004, FR-005, FR-006
+- [x] T015 [US2] Implement `app/index.tsx` as `WelcomeScreen` using `SafeAreaView`, `Text`, `StyleSheet.create`, `tokens.colors.background.default`, `tokens.colors.text.primary`, and `tokens.typography.size.display` with no hard-coded style literals
 
-**Checkpoint**: US2 independently testable. `npm test -- --testPathPattern=WelcomeScreen` → all 5 assertions pass. App shows "WELCOME" centred on black background in both colour modes.
-
----
-
-## Final Phase: Polish & Cross-Cutting Concerns
-
-**Purpose**: Validate all constitution quality gates before the feature is considered complete
-and the PR is ready for review.
-
-- [ ] T016 [P] Run `npx tsc --noEmit` and fix all TypeScript errors until exit code is 0; no `@ts-ignore` suppressions or `as any` casts permitted (Constitution Principle I — SOLID)
-- [ ] T017 [P] Run `npx eslint app/ src/ --ext .ts,.tsx` and `npx prettier --check "**/*.{ts,tsx,json}"` and fix all violations until both commands exit cleanly (Constitution Principle I)
-- [ ] T018 Run `npm test -- --coverage` and confirm total line coverage ≥ 80%; add tests to existing test files if coverage falls short before submitting PR
+**Checkpoint**: User Story 2 is independently testable and the splash handoff lands on a compliant
+welcome screen.
 
 ---
 
-## Dependencies (Story Completion Order)
+## Phase 5: Polish & Cross-Cutting Concerns
 
-```
-Phase 1: Setup
-T001 → T002 → T003, T004, T005, T006 (parallel)
-                          │
-                          ▼
-              Phase 2: Foundational
-              T007 → T008, T009, T010 (parallel)
-                          │
-               ┌──────────┴──────────┐
-               ▼                     ▼
-   Phase 3: US1 (P1)        Phase 4: US2 (P2)
-   T011, T012 (parallel)    T014
-        │                     │
-        ▼                     ▼
-       T013                  T015
-               └──────────┬──────────┘
-                           ▼
-               Final Phase: T016, T017 (parallel) → T018
-```
+**Purpose**: Validate the constitution quality gates and the compatibility-first stack before the
+feature is considered complete.
 
-**US1 and US2 can be developed in parallel** after Phase 2 — they own different files with no shared implementation dependency.
+- [x] T016 [P] Run `npm run typecheck` and fix all TypeScript errors across `app/`, `src/`, and tests until the command exits cleanly
+- [x] T017 [P] Run `npm run lint` and `npx prettier --check "**/*.{ts,tsx,json,mjs}"` and fix all linting and formatting violations
+- [x] T018 Run `npm run test:coverage` and confirm the global line coverage remains at or above 80%; add tests to the existing files if the threshold is not met
 
 ---
 
-## Parallel Execution Examples
+## Dependencies & Execution Order
 
-**Developer A — US1 path** (after Phase 2 checkpoint):
-```
-T011 (E2E flow) ─┐
-                  ├─→ T013 (implement _layout.tsx)
-T012 (unit tests)─┘
-```
+### Phase Dependencies
 
-**Developer B — US2 path** (after Phase 2 checkpoint):
-```
-T014 (unit tests) → T015 (implement index.tsx)
-```
+- **Setup (Phase 1)**: Starts immediately and establishes the pinned toolchain.
+- **Foundational (Phase 2)**: Depends on Setup completion and blocks both user stories.
+- **User Stories (Phases 3-4)**: Depend on Foundational completion; US1 and US2 can then proceed in parallel.
+- **Polish (Phase 5)**: Depends on both user stories being complete.
 
-**Both, after merge:**
-```
-T016 ─┐
-       ├─→ T018
-T017 ─┘
+### User Story Dependencies
+
+- **User Story 1 (P1)**: Starts after Phase 2 and does not depend on User Story 2.
+- **User Story 2 (P2)**: Starts after Phase 2 and does not depend on User Story 1.
+
+### Within Each User Story
+
+- Tests MUST be written and confirmed failing before implementation.
+- Root layout tests precede splash implementation.
+- Welcome screen tests precede welcome screen implementation.
+- Final validation runs after both stories are complete.
+
+### Parallel Opportunities
+
+- T004, T005, and T006 can run in parallel after T003.
+- T008, T009, and T010 can run in parallel after T007.
+- T011 and T012 can run in parallel inside User Story 1.
+- After Phase 2, User Story 1 and User Story 2 can be executed in parallel by different developers.
+- T016 and T017 can run in parallel before T018.
+
+---
+
+## Parallel Example: User Story Execution
+
+```bash
+# User Story 1 test-first work in parallel:
+Task: "Write the Maestro cold-launch and foreground-resume flow in __tests__/e2e/launch.yaml"
+Task: "Write integration tests in __tests__/layouts/RootLayout.test.tsx"
+
+# After foundation, User Story 2 can proceed independently:
+Task: "Write unit and integration tests in __tests__/screens/WelcomeScreen.test.tsx"
+Task: "Implement app/index.tsx as WelcomeScreen"
 ```
 
 ---
 
 ## Implementation Strategy
 
-**MVP scope**: Phases 1–3 (T001–T013) deliver a fully functional cold-launch splash experience.
-US2 (T014–T015) completes the visible welcome placeholder. Polish (T016–T018) gates the PR.
+### MVP First (User Story 1 Only)
 
-**Incremental delivery**:
-1. After T013 — App launches, splash holds 1.5s, transitions to any screen. Project wiring verified.
-2. After T015 — Full user journey: cold launch → splash → "WELCOME" page functional end-to-end.
-3. After T018 — Feature is typed, linted, covered ≥80%. Ready for PR.
+1. Complete Phase 1: Setup
+2. Complete Phase 2: Foundational
+3. Complete Phase 3: User Story 1
+4. Validate cold-launch splash behavior independently
 
-**Format validation**: All 18 tasks follow `- [ ] T### [P?] [US#?] Description with file path`. ✅
+### Incremental Delivery
+
+1. Setup + Foundational produce a reproducible, pinned project baseline.
+2. User Story 1 delivers the native splash launch experience.
+3. User Story 2 delivers the visible placeholder landing screen.
+4. Polish validates type safety, linting, formatting, and coverage.
+
+### Parallel Team Strategy
+
+1. Team completes Setup + Foundational together.
+2. Developer A handles User Story 1 while Developer B handles User Story 2.
+3. Shared validation happens after both stories merge.
+
+---
+
+## Notes
+
+- [P] tasks use different files and avoid unfinished-task dependencies.
+- The task list is intentionally compatibility-first: restore and use pinned versions rather than adopting newer package releases during feature work.
+- Each user story remains independently implementable and testable.
+- **Format validation**: All 18 tasks follow `- [ ] T### [P?] [US#?] Description with file path`. ✅

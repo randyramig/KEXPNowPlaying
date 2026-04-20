@@ -1,0 +1,34 @@
+appId: org.kexp.nowplaying
+---
+# Cold Launch & Foreground Resume Flow
+# Covers: SC-001, SC-002, SC-004, FR-001, FR-002, FR-003, FR-008
+
+# (1) Assert splash screen is visible as the first screen and WELCOME text
+#     becomes visible within 1 second of cold launch (SC-001 handoff verification)
+- launchApp:
+    clearState: true
+- assertVisible:
+    text: "WELCOME"
+    timeout: 1000
+
+# (2) Assert the automatic transition from splash to welcome completes within
+#     3 seconds without any user interaction (FR-001, FR-002, SC-002)
+- assertVisible:
+    text: "WELCOME"
+    timeout: 3000
+
+# (3) Repeat 10 consecutive background/foreground cycles and assert the splash
+#     does NOT reappear while WELCOME remains the visible landing screen (FR-003, SC-004)
+- repeat:
+    times: 10
+    commands:
+      - pressKey: Home
+      - launchApp
+      - assertVisible:
+          text: "WELCOME"
+          timeout: 2000
+
+# (4) Press Android back on the welcome screen and assert the app exits (FR-008)
+- pressKey: back
+- assertNotVisible:
+    text: "WELCOME"

@@ -118,13 +118,19 @@ prevents silent failures that degrade the listening experience.
 - **Framework**: React Native with Expo (managed or bare workflow as decided at project init)
 - **Language**: TypeScript — strict mode MUST be enabled (`"strict": true` in `tsconfig.json`).
   Type assertions (`as SomeType`) MUST be accompanied by an inline comment justifying the cast.
-- **Client State**: Zustand `^4.x`
-- **Server State**: TanStack React Query `^5.x`
+- **Client State**: Zustand 
+- **Server State**: React Query
 - **Testing**: Jest + React Native Testing Library (unit/integration); Maestro or Detox (E2E)
 - **Linting & Formatting**: ESLint with `@typescript-eslint` rules + Prettier. CI MUST fail on any
   lint error or formatting violation.
 - **Navigation**: Expo Router (file-based routing)
 - **Minimum OS Targets**: iOS 16+, Android 10 (API 29+)
+
+The technology stack involves several tools and components that need to work together.
+For example: Node, Expo, Typescript, Jest, RNTL and anything pulled from npm.  
+Choosing the latest versions may introduce incompatibilities.
+Chosen versions of these tools and packages MUST favor versions that have been proven to functionally work together
+over using the latest, greatest versions.
 
 These tools and versions are fixed for the lifetime of this constitution version. Introducing an
 alternative library that overlaps in responsibility with any tool listed above requires a formal
