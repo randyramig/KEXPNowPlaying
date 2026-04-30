@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Android",
+      "type": "reactnative",
+      "request": "launch",
+      "platform": "android",
+      "cwd": "${workspaceFolder}"
+    },
+    {
+      "name": "Attach to Metro",
+      "type": "reactnative",
+      "request": "attach",
+      "cwd": "${workspaceFolder}"
+    } ,
+    {
+      "name": "Debug with Expo",
+      "request": "attach",
+      "type": "expo",
+      "projectRoot": "${workspaceFolder}"
+    }
+  ]
+}

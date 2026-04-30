@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+*.log
+.env*
+.expo/
+coverage/
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+
+android/
+ios/
